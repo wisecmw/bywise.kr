@@ -3,97 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About WISE — Creative Production for brands and companies.">
+  <meta name="description" content="WISE — 브랜드와 기업의 이야기를 영상으로 만드는 Creative Production.">
   <title>ABOUT — WISE</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="style.css?v=56">
+  <style>
+    /* ABOUT only. The common navigation and the other pages are unchanged. */
+    .wise-about { --about-gutter: clamp(22px, 6vw, 96px); --about-space: clamp(52px, 6.4vw, 100px); width: 100%; color: #fff; background: #147a43; font-family: var(--font-body); font-variation-settings: normal; letter-spacing: normal; }
+    .wise-about * { box-sizing: border-box; }
+    .wise-about h1, .wise-about h2, .wise-about h3, .wise-about p { margin: 0; }
+    .wise-about .wa-band { padding: var(--about-space) var(--about-gutter); }
+    .wise-about .wa-inner { max-width: 1180px; margin: 0 auto; }
+    .wise-about .wa-white { background: #fff; color: #147a43; }
+    .wise-about .wa-green { background: #147a43; color: #fff; }
+    .wise-about .wa-layout { display: grid; grid-template-columns: minmax(145px, 1fr) minmax(0, 3fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+    .wise-about .wa-label { font-family: var(--font-display); font-size: clamp(18px, 1.7vw, 25px); line-height: 1.2; font-weight: 650; letter-spacing: -.015em; }
+    .wise-about .wa-intro { padding-top: clamp(62px, 8vw, 124px); padding-bottom: clamp(62px, 8vw, 124px); }
+    .wise-about .wa-intro .wa-label { padding-top: 9px; }
+    .wise-about .wa-lead { font-family: var(--font-body); font-size: clamp(34px, 4.2vw, 64px); font-weight: 650; line-height: 1.24; letter-spacing: -.04em; word-break: keep-all; overflow-wrap: break-word; }
+    .wise-about .wa-copy { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.75; letter-spacing: -.012em; font-weight: 450; word-break: keep-all; overflow-wrap: break-word; max-width: 35em; }
+    .wise-about .wa-intro .wa-copy { margin-top: 23px; }
+    .wise-about .wa-service { padding: 23px 0 25px; border-top: 1px solid currentColor; }
+    .wise-about .wa-service:first-child { padding-top: 0; border-top: 0; }
+    .wise-about .wa-service:last-child { padding-bottom: 0; }
+    .wise-about .wa-service-head { display: flex; gap: 20px; justify-content: space-between; align-items: baseline; }
+    .wise-about .wa-service h3 { font-family: var(--font-display); font-size: clamp(23px, 2.15vw, 33px); font-weight: 650; line-height: 1.2; letter-spacing: -.025em; }
+    .wise-about .wa-service p { margin-top: 10px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.65; letter-spacing: -.01em; font-weight: 450; word-break: keep-all; }
+    .wise-about .wa-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 15px; font-weight: 650; line-height: 1.5; letter-spacing: 0; text-decoration: none; white-space: nowrap; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
+    .wise-about .wa-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .wise-about .wa-philosophy h3 { font-family: var(--font-body); font-size: clamp(28px, 3vw, 46px); font-weight: 650; line-height: 1.3; letter-spacing: -.035em; word-break: keep-all; }
+    .wise-about .wa-philosophy .wa-copy { margin-top: 20px; }
+    .wise-about .wa-philosophy .wa-link { margin-top: 28px; }
+    @media (max-width: 760px) {
+      .wise-about { --about-gutter: 24px; --about-space: 45px; }
+      .wise-about .wa-layout { grid-template-columns: 1fr; gap: 21px; }
+      .wise-about .wa-intro { padding-top: 38px; padding-bottom: 53px; }
+      .wise-about .wa-intro .wa-label { padding-top: 0; }
+      .wise-about .wa-label { font-size: 18px; }
+      .wise-about .wa-lead { font-size: clamp(30px, 7.8vw, 46px); letter-spacing: -.035em; }
+      .wise-about .wa-intro .wa-copy { margin-top: 18px; }
+      .wise-about .wa-copy { font-size: 17px; line-height: 1.7; }
+      .wise-about .wa-service { padding: 19px 0 22px; }
+      .wise-about .wa-service-head { gap: 10px; flex-wrap: wrap; }
+      .wise-about .wa-service h3 { font-size: 24px; }
+      .wise-about .wa-service p { font-size: 16px; margin-top: 8px; }
+      .wise-about .wa-link { font-size: 14px; }
+      .wise-about .wa-philosophy .wa-copy { margin-top: 16px; }
+      .wise-about .wa-philosophy .wa-link { margin-top: 22px; }
+    }
+    @media (max-width: 360px) { .wise-about { --about-gutter: 18px; } .wise-about .wa-service h3 { font-size: 22px; } }
+  </style>
 </head>
 <body class="about-page">
-
 <header class="site-header">
-  <a class="logo" href="index.html" aria-label="WISE Home">
-    <img src="wise-logo.png" alt="WISE">
-  </a>
+  <a class="logo" href="index.html" aria-label="WISE Home"><img src="wise-logo.png" alt="WISE"></a>
   <nav aria-label="Main navigation">
     <a href="index.html">HOME</a>
-    <a href="about.html" class="active">ABOUT</a>
+    <a href="about.html" class="active" aria-current="page">ABOUT</a>
     <a href="work.html">WORK</a>
     <a href="contact.html">CONTACT</a>
   </nav>
 </header>
-
-<main class="about-main about-v55">
-  <section class="about-hero about-green reveal">
-    <div class="about-section-head">
-      <p class="section-kicker">ABOUT / WISE</p>
-      <span>CREATIVE PRODUCTION</span>
-    </div>
-
-    <div class="about-hero-layout">
-      <h1>MAKE IT<br>WISE.</h1>
-      <div class="about-hero-copy-v55">
-        <strong>길게 말하지 않고,<br>만들어서 보여줍니다.</strong>
-        <p>WISE는 브랜드와 기업의 이야기를 영상으로 만드는 Creative Production입니다.</p>
+<main class="wise-about">
+  <section class="wa-band wa-green wa-intro" aria-labelledby="about-lead">
+    <div class="wa-inner wa-layout">
+      <p class="wa-label">ABOUT WISE</p>
+      <div>
+        <h1 class="wa-lead" id="about-lead">길게 말하지 않고,<br>만들어서 보여줍니다.</h1>
+        <p class="wa-copy">WISE는 브랜드와 기업의 이야기를 영상으로 만드는 Creative Production입니다.</p>
       </div>
     </div>
   </section>
-
-  <section class="about-section about-white reveal">
-    <div class="about-section-head">
-      <p class="section-kicker">01 / WHAT WE DO</p>
-      <span>COMMERCIAL · BRAND · DIGITAL</span>
-    </div>
-
-    <div class="about-section-grid-v55">
-      <h2>WHAT WE DO</h2>
-      <div class="about-services-list-v55">
-        <div class="about-service-row-v55">
-          <strong>COMMERCIAL FILM</strong>
+  <section class="wa-band wa-white" aria-labelledby="services-title">
+    <div class="wa-inner wa-layout">
+      <h2 class="wa-label" id="services-title">WHAT WE DO</h2>
+      <div>
+        <div class="wa-service">
+          <div class="wa-service-head"><h3>Commercial Film</h3><a class="wa-link" href="work.html?type=Commercial%20Film" aria-label="Commercial Film 작품 보기">작품 보기 <span aria-hidden="true">↗</span></a></div>
           <p>제품과 서비스가 기억되는 광고 영상을 만듭니다.</p>
-          <a class="about-work-link" href="work.html?type=Commercial%20Film">작품 보기 ↗</a>
         </div>
-        <div class="about-service-row-v55">
-          <strong>BRAND FILM</strong>
+        <div class="wa-service">
+          <div class="wa-service-head"><h3>Brand Film</h3><a class="wa-link" href="work.html?type=Brand%20Film" aria-label="Brand Film 작품 보기">작품 보기 <span aria-hidden="true">↗</span></a></div>
           <p>브랜드의 가치와 이야기를 설계하고 영상으로 만듭니다.</p>
-          <a class="about-work-link" href="work.html?type=Brand%20Film">작품 보기 ↗</a>
         </div>
-        <div class="about-service-row-v55">
-          <strong>DIGITAL CONTENTS</strong>
+        <div class="wa-service">
+          <div class="wa-service-head"><h3>Digital Contents</h3><a class="wa-link" href="work.html?type=Digital%20Contents" aria-label="Digital Contents 작품 보기">작품 보기 <span aria-hidden="true">↗</span></a></div>
           <p>인터뷰, 스케치 등 브랜드에 필요한 다양한 디지털 콘텐츠를 제작합니다.</p>
-          <a class="about-work-link" href="work.html?type=Digital%20Contents">작품 보기 ↗</a>
         </div>
       </div>
     </div>
   </section>
-
-  <section class="about-section about-green reveal">
-    <div class="about-section-head">
-      <p class="section-kicker">02 / WHY WISE</p>
-      <span>HOW WE WORK</span>
-    </div>
-
-    <div class="about-section-grid-v55 about-why-grid-v55">
-      <h2>WHY WISE</h2>
-      <div class="about-why-copy-v55">
+  <section class="wa-band wa-green wa-philosophy" aria-labelledby="why-title">
+    <div class="wa-inner wa-layout">
+      <h2 class="wa-label" id="why-title">WHY WISE</h2>
+      <div>
         <h3>다양한 의견을,<br>분명한 하나의 방향으로.</h3>
-        <div class="about-body-copy-v55">
-          <p>브랜드가 전하고 싶은 이야기와 프로젝트의 조건을 함께 정리합니다. 기획부터 촬영, 후반작업까지 하나의 방향으로 연결하고, 완성까지 책임집니다.</p>
-        </div>
+        <p class="wa-copy">브랜드가 전하고 싶은 이야기와 프로젝트의 조건을 함께 정리합니다. 기획부터 촬영, 후반작업까지 하나의 방향으로 연결하고, 완성까지 책임집니다.</p>
+        <a class="wa-link" href="contact.html">프로젝트 문의 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </section>
-
-  <section class="about-result about-white reveal">
-    <p class="section-kicker">FROM IDEA TO SCREEN</p>
-    <h2>ONE DIRECTION.<br>ONE RESULT.</h2>
-    <a href="work.html">VIEW OUR WORK ↗</a>
   </section>
 </main>
-
-<a class="kakao-floating" href="https://open.kakao.com/o/swSuRfQi" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 문의하기">
-  <span>KAKAO</span>
-</a>
-
-<script type="module" src="works.js?v=56"></script>
 </body>
 </html>

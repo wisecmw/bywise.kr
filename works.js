@@ -55,7 +55,39 @@ function renderHome(projects){
   const slider=document.querySelector("#home-slider"); if(slider){let featured=projects.filter(p=>p.featured).sort((a,b)=>rank(a.hero_order)-rank(b.hero_order)); if(!featured.length)featured=projects.slice(0,1); featured=featured.slice(0,6);
     slider.innerHTML=""; if(!featured.length)slider.innerHTML='<div class="work-empty">등록된 작품이 없습니다.</div>';
     featured.forEach((p,i)=>{const el=document.createElement("article");el.className=`slide${i===0?" active":""}`;el.innerHTML=`${imageMarkup(p,i===0)}${playMark(p)}<div class="slide-info"><div class="slide-copy"><h2>${esc(brand(p))}</h2><p>${esc(campaign(p)||typeLabel(p))}</p></div><span class="slide-number">${String(i+1).padStart(2,"0")} / ${String(featured.length).padStart(2,"0")}</span></div>`;bindOpen(el,[p]);el.inert=i!==0;slider.append(el);});
-    const slides=[...slider.querySelectorAll(".slide")];if(slides.length>1){let i=0;const change=()=>{if(document.body.classList.contains("project-dialog-open")||slider.matches(":hover")||slider.contains(document.activeElement)||document.hidden)return;slides[i].classList.remove("active");slides[i].inert=true;i=(i+1)%slides.length;slides[i].classList.add("active");slides[i].inert=false;};if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(change,4500);const controls=document.createElement("div");controls.className="hero-controls";controls.innerHTML=slides.map((_,n)=>`<button type="button" aria-label="대표작 ${n+1}" aria-pressed="${n===0}"></button>`).join("");const go=n=>{slides[i].classList.remove("active");slides[i].inert=true;i=n;slides[i].classList.add("active");slides[i].inert=false;controls.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));};controls.querySelectorAll("button").forEach((b,n)=>b.onclick=()=>go(n));slider.append(controls);new MutationObserver(()=>controls.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))).observe(slider,{subtree:true,attributes:true,attributeFilter:["class"]});}
+    const slides = [...slider.querySelectorAll(".slide")];
+    if (slides.length > 1) {
+      let i = 0, timer;
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const controls = document.createElement("div");
+      controls.className = "hero-controls";
+      controls.innerHTML = slides.map((_, n) => `<button type="button" aria-label="대표작 ${n+1}" aria-pressed="${n===0}"></button>`).join("");
+      const buttons = [...controls.querySelectorAll("button")];
+      const go = n => {
+        slides[i].classList.remove("active");
+        slides[i].inert = true;
+        i = n;
+        slides[i].classList.add("active");
+        slides[i].inert = false;
+        buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+      };
+      const schedule = () => {
+        clearTimeout(timer);
+        if (motion.matches || document.hidden) return;
+        timer = setTimeout(() => {
+          // Do not switch while a visitor is watching a project or using keyboard focus.
+          if (!document.body.classList.contains("project-dialog-open") && !slides[i].matches(":focus-visible") && !document.hidden) {
+            go((i+1) % slides.length);
+          }
+          schedule();
+        }, 3000);
+      };
+      buttons.forEach((b,n) => b.onclick = () => { go(n); schedule(); });
+      slider.append(controls);
+      document.addEventListener("visibilitychange", schedule);
+      motion.addEventListener("change", schedule);
+      schedule();
+    }
   }
   const grid=document.querySelector("#home-work-grid");if(grid){const ranked=projects.filter(p=>rank(p.selected_order)!==Infinity).sort((a,b)=>rank(a.selected_order)-rank(b.selected_order));const selected=(ranked.length?ranked:projects).slice(0,6);grid.innerHTML="";selected.forEach(p=>grid.append(makeCard([p],true)));}
 }
