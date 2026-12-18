@@ -7,6 +7,30 @@
   <title>WISE — Creative Production</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="style.css?v=56">
+  <style>
+    /* HOME only: preserve shared WORK, ABOUT and CONTACT styles. */
+    body.home-page { min-height: 100svh; display: flex; flex-direction: column; background: var(--green, #147a43); color: #fff; }
+    .home-page .site-header { flex: 0 0 auto; }
+    .home-page main { flex: 1 0 auto; display: grid; align-items: center; min-width: 0; padding: 0; }
+    .home-page .home-hero { width: 100%; min-width: 0; padding: 20px 2.8vw 48px; }
+    .home-page .home-slider { width: min(100%, calc((100svh - 152px) * 1.777778)); margin-inline: auto; height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; overflow: visible; background: var(--green, #147a43); }
+    .home-page .slide { overflow: hidden; }
+    .home-page .slide img { width: 100%; height: 100%; object-fit: contain; }
+    .home-page .slide::after, .home-page .slide-info { display: none; }
+    .home-page .slide .project-play { top: 14px; right: 14px; width: 38px; height: 38px; }
+    .home-page .hero-controls { left: 50%; bottom: -30px; transform: translateX(-50%); gap: 8px; }
+    .home-page .hero-controls button { width: 24px; height: 24px; }
+    .home-page .hero-controls button::after { top: 11px; }
+    @media (max-width: 760px) {
+      .home-page .home-hero { padding: 16px 16px 44px; }
+      .home-page .home-slider { width: 100%; }
+      .home-page .slide .project-play { top: 10px; right: 10px; width: 34px; height: 34px; }
+    }
+    @media (max-height: 430px) and (orientation: landscape) {
+      .home-page .home-hero { padding-top: 8px; padding-bottom: 36px; }
+      .home-page .home-slider { width: min(100%, calc(max(120px, 100svh - 128px) * 1.777778)); }
+    }
+  </style>
 </head>
 <body class="home-page">
 
@@ -27,58 +51,7 @@
     <div id="home-slider" class="home-slider" aria-label="Featured works"></div>
   </section>
 
-  <section class="home-statement reveal">
-    <p class="section-kicker">WISE / CREATIVE PRODUCTION</p>
-    <div class="statement-grid">
-      <h1>길게 말하지 않고,<br>만들어서 보여줍니다.</h1>
-      <p>
-        브랜드와 기업의 이야기를 기획부터 촬영, 후반작업까지 
-        하나의 방향으로 완성하는 Creative Production입니다.
-      </p>
-    </div>
-  </section>
-
-  <section class="home-services reveal">
-    <div class="section-head services-head">
-      <div>
-        <p class="section-kicker">01 / SERVICES</p>
-        <h2>WHAT WE DO</h2>
-      </div>
-      <a class="text-link" href="about.html">ABOUT WISE ↗</a>
-    </div>
-
-    <div class="service-rows">
-      <a class="service-row" href="work.html" data-filter-link="Commercial Film">
-        <span class="service-index">01</span>
-        <strong>COMMERCIAL FILM</strong>
-        <span>제품과 서비스가 기억되는 광고 영상</span>
-        <b>↗</b>
-      </a>
-      <a class="service-row" href="work.html" data-filter-link="Brand Film">
-        <span class="service-index">02</span>
-        <strong>BRAND FILM</strong>
-        <span>브랜드의 가치와 이야기를 담는 영상</span>
-        <b>↗</b>
-      </a>
-      <a class="service-row" href="work.html" data-filter-link="Digital Contents">
-        <span class="service-index">03</span>
-        <strong>DIGITAL CONTENTS</strong>
-        <span>인터뷰, 스케치, 디지털 캠페인 콘텐츠</span>
-        <b>↗</b>
-      </a>
-    </div>
-  </section>
-
-  <section class="home-cta reveal">
-    <p class="section-kicker">02 / START A PROJECT</p>
-    <h2>HAVE A PROJECT?</h2>
-    <a href="contact.html">LET'S WORK TOGETHER ↗</a>
-  </section>
 </main>
-
-<a class="kakao-floating" href="https://open.kakao.com/o/swSuRfQi" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 문의하기">
-  <span>KAKAO</span>
-</a>
 
 <script type="module" src="works.js?v=56"></script>
 </body>
