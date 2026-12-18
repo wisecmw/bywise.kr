@@ -15,6 +15,32 @@ const supabase = createClient(
 );
 
 
+const extraFields = [
+  ["brand_name", "브랜드명 (비워두면 기존 프로젝트명)"],
+  ["campaign_name", "캠페인명"],
+  ["episode_name", "편명"],
+  ["campaign_group", "캠페인 묶음 ID (같은 브랜드·유형에서 동일 ID 사용)"],
+  ["production_year", "제작 연도", "number", 1900, 2100],
+  ["production_scope", "실제 담당 범위 (기획 / 촬영 / 후반 등)"],
+  ["project_description", "제작 의도 / 특징 (선택)", "textarea"],
+  ["hero_order", "메인 슬라이드 순서 (1~6, HOME 노출 선택 필요)", "number", 1, 6],
+  ["selected_order", "대표작 6개 순서 (1~6, 빈칸은 미선정)", "number", 1, 6],
+  ["mobile_position", "모바일 이미지 기준점", "position"]
+];
+function extraMarkup(p={}) {
+  return `<div class="admin-extra"><p class="admin-note">캠페인 정보와 HOME 전용 순서는 선택 입력입니다. 대표작 순서를 한 개라도 지정하면 지정한 작품만 표시됩니다. 순서가 겹치면 기존 WORK 순서를 따릅니다.</p><div class="admin-grid">${extraFields.map(([key,label,type,min,max])=>{
+    const v=escapeHTML(p[key]??"");
+    const input=type==="textarea"?`<textarea data-extra="${key}" rows="3">${v}</textarea>`:type==="position"?`<select data-extra="${key}">${[["50% 50%","가운데"],["0% 50%","왼쪽"],["100% 50%","오른쪽"],["50% 0%","상단"],["50% 100%","하단"],["0% 0%","왼쪽 상단"],["100% 0%","오른쪽 상단"],["0% 100%","왼쪽 하단"],["100% 100%","오른쪽 하단"],["25% 50%","왼쪽 25%"],["75% 50%","오른쪽 75%"]].map(([pos,name])=>`<option value="${pos}" ${pos===(p[key]||"50% 50%")?"selected":""}>${name}</option>`).join("")}</select>`:`<input data-extra="${key}" type="${type||"text"}" value="${v}" ${type==="number"?`min="${min}" max="${max}" step="1"`:""}>`;
+    return `<label>${label}${input}</label>`;
+  }).join("")}</div></div>`;
+}
+function readExtra(root) {
+  const result={};
+  for(const [key,label,type,min,max] of extraFields){const el=root.querySelector(`[data-extra="${key}"]`), raw=el.value.trim(); if(type==="number"&&el.validity.badInput)throw Error(`${label}: 숫자를 입력하세요.`); if(type==="number"&&raw){const n=Number(raw);if(!el.checkValidity()||!Number.isInteger(n)||n<min||n>max)throw Error(`${label}: ${min}~${max} 사이 정수를 입력하세요.`);result[key]=n;}else result[key]=raw||null;}
+  return result;
+}
+$("upload-btn").insertAdjacentHTML("beforebegin",extraMarkup());
+
 /* =========================
    LOGIN STATE
 ========================= */
@@ -239,8 +265,9 @@ $("upload-btn").onclick = async () => {
 
   try {
 
-    /* ORDER 자동 밀기 */
+    const extra = readExtra($("editor-card"));
 
+    /* ORDER 자동 밀기 */
     await shiftOrdersFrom(sort);
 
 
@@ -305,7 +332,8 @@ $("upload-btn").onclick = async () => {
 
           sort_order: sort,
 
-          storage_path: safeName
+          storage_path: safeName,
+          ...extra
 
         });
 
@@ -340,6 +368,7 @@ $("upload-btn").onclick = async () => {
     $("sort").value = "0";
 
     $("featured").value = "true";
+    $("editor-card").querySelectorAll("[data-extra]").forEach(el => el.value = el.dataset.extra === "mobile_position" ? "50% 50%" : "");
 
 
     await loadList();
@@ -412,14 +441,14 @@ async function loadList() {
     item.innerHTML = `
 
       <img
-        src="${p.thumbnail_url || ""}"
+        src="${escapeHTML(p.thumbnail_url || "")}"
         alt=""
       >
 
       <div>
 
         <h3>
-          ${escapeHTML(p.title || "")}
+          ${escapeHTML(p.brand_name || p.title || "")} ${escapeHTML(p.episode_name || p.campaign_name || "")}
         </h3>
 
         <p>
@@ -431,6 +460,7 @@ async function loadList() {
               : "WORK ONLY"
           }
         </p>
+        <p>메인 순서 ${p.hero_order ?? "기본"} · 대표작 순서 ${p.selected_order ?? "미지정"}</p>
 
       </div>
 
@@ -820,6 +850,10 @@ function openEditor(
   `;
 
 
+  const typeSelect=item.querySelector(".edit-type");
+  if(p.type && !Array.from(typeSelect.options).some(o=>o.value===p.type)){typeSelect.add(new Option(p.type,p.type,true,true));}
+  item.querySelector(".edit-thumb").closest("label").insertAdjacentHTML("beforebegin",extraMarkup(p));
+
   /* CANCEL */
 
   item
@@ -917,6 +951,7 @@ function openEditor(
 
       try {
 
+        const extra = readExtra(item);
         let thumbnailURL =
           p.thumbnail_url;
 
@@ -1000,7 +1035,8 @@ function openEditor(
                 thumbnailURL,
 
               storage_path:
-                storagePath
+                storagePath,
+              ...extra
 
             })
             .eq(
@@ -1091,7 +1127,7 @@ function escapeHTML(value) {
 supabase.auth.onAuthStateChange(
   () => {
 
-    refreshUI();
+    setTimeout(refreshUI, 0);
 
   }
 );

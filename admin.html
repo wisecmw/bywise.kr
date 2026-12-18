@@ -8,7 +8,7 @@
   <title>WISE ADMIN</title>
 
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=50">
+  <link rel="stylesheet" href="style.css?v=56">
 
   <style>
 
@@ -44,7 +44,8 @@
     }
 
     .admin-card input,
-    .admin-card select {
+    .admin-card select,
+    .admin-card textarea {
       width: 100%;
       background: transparent;
       border: 0;
@@ -55,6 +56,9 @@
       font-family: inherit;
     }
 
+    .admin-extra { border-top:1px solid rgba(255,255,255,.45); padding:18px 0; }
+    .admin-extra label { font-size:13px; letter-spacing:0; }
+    .admin-card textarea { resize:vertical; }
     .admin-card select option {
       color: #111;
     }
@@ -321,11 +325,11 @@
         <select id="featured">
 
           <option value="true">
-            HOME + WORK
+            메인 슬라이드 + WORK
           </option>
 
           <option value="false">
-            WORK ONLY
+            메인 슬라이드 미노출
           </option>
 
         </select>
@@ -378,7 +382,7 @@
 
 <script
   type="module"
-  src="admin.js?v=21"
+  src="admin.js?v=56"
 ></script>
 
 </body>
